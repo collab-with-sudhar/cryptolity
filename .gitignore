@@ -1,0 +1,10 @@
+/ai-engine/venv
+/api-gateway/node_modules
+/frontend/node_modules
+/frontend/dist
+/__pycache__
+/ai-engine/__pycache__
+/api-gateway/package-lock.json
+/frontend/package-lock.json
+/api-gateway/node_modules
+/utils/__pycache__

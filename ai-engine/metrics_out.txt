@@ -1,0 +1,69 @@
+﻿
+[1/6]  Loading model artefacts à
+[2/6]  Fetching 33 days of kline data à
+    [fetch] BTCUSDT 5m: 9504 candles so far (batch 10)à
+    [fetch] BTCUSDT 5m: 9504 candles total (10 batches)
+       5m: 9504 candles
+    [fetch] BTCUSDT 1m: 10000 candles so far (batch 10)à
+    [fetch] BTCUSDT 1m: 20000 candles so far (batch 20)à
+    [fetch] BTCUSDT 1m: 30000 candles so far (batch 30)à
+    [fetch] BTCUSDT 1m: 40000 candles so far (batch 40)à
+    [fetch] BTCUSDT 1m: 47522 candles total (48 batches)
+       1m: 47522 candles
+    [fetch] BTCUSDT 15m: 3168 candles total (4 batches)
+       15m: 3168 candles
+[3/6]  Engineering features à
+Generating features for timeframe: 5m...
+Generating features for timeframe: 1m...
+Generating features for timeframe: 15m...
+[4/6]  Running rolling inference on 8574 candles à
+[5/6]  Computing metrics à
+
+======================================================================
+  LSTM REGIME CLASSIFIER ù HISTORICAL INFERENCE REPORT
+  Symbol: BTCUSDT  |  Evaluation window: last 30 days
+  Samples: 8574  |  Lookback: 64 steps  |  Features: 36
+======================================================================
+
+  PREDICTED REGIME DISTRIBUTION
+  Regime                  Count    Share   Avg Conf
+  --------------------------------------------------
+  Choppy High-Vol             0     0.0%       0.0%  
+  Range                       0     0.0%       0.0%  
+  Squeeze                     0     0.0%       0.0%  
+  Strong Trend                0     0.0%       0.0%  
+  Volatility Spike         8574   100.0%     100.0%  ====================
+  Weak Trend                  0     0.0%       0.0%  
+
+  OVERALL AVERAGE CONFIDENCE : 99.96%
+  UNIQUE REGIMES PREDICTED   : 1 / 6
+
+  ENTROPY / DIVERSITY CHECK
+  Distribution Entropy       : -0.000 bits  (max = 2.585 bits)
+  Diversity Ratio            : -0.0%
+  [WARNING] Heavy classification bias detected ù model strongly
+            favours one regime. Likely caused by scaler drift.
+
+  CONFIDENCE PERCENTILES
+  P25 : 99.99%
+  P50 : 100.00%
+  P75 : 100.00%
+  P90 : 100.00%
+  P99 : 100.00%
+
+  PSEUDO-CONFUSION MAP (predicted distribution only)
+  ------------------------------------------------------------
+  Choppy High-Vol        |                                                            | 0
+  Range                  |                                                            | 0
+  Squeeze                |                                                            | 0
+  Strong Trend           |                                                            | 0
+  Volatility Spike       |############################################################| 8574
+  Weak Trend             |                                                            | 0
+
+======================================================================
+  NOTE: Ground-truth regime labels were not stored during
+  training. The above metrics show how the trained model
+  distributes its predictions across unseen live market data.
+  This is a distribution + confidence analysis, not accuracy.
+======================================================================
+

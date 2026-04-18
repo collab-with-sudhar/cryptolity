@@ -1,0 +1,42 @@
+﻿Loading Real-Time Evaluation Harness...
+
+1. Initializing pure-NumPy inference engine...
+
+2. Fetching last 10 days of real-time market data...
+    [fetch] BTCUSDT 5m: 3456 candles total (4 batches)
+   -> Fetched 3456 candles for 5m
+    [fetch] BTCUSDT 1m: 10000 candles so far (batch 10)à
+    [fetch] BTCUSDT 1m: 17280 candles total (18 batches)
+   -> Fetched 17280 candles for 1m
+    [fetch] BTCUSDT 15m: 1152 candles total (2 batches)
+   -> Fetched 1152 candles for 15m
+
+3. Generating algorithmic features across all timeframes...
+Generating features for timeframe: 5m...
+Generating features for timeframe: 1m...
+Generating features for timeframe: 15m...
+
+4. Preparing Rolling Sequences (Evaluation Window: 2814 periods)...
+
+5. Scaling Sequences...
+
+6. Running 2814 predictions through pure-NumPy model...
+
+=======================================================
+             REAL-TIME EVALUATION RESULTS
+=======================================================
+--- Regime Distribution ---
+Choppy High-Vol     :    0 periods (  0.0%) | Avg Conf: 0.0%
+Range               :    0 periods (  0.0%) | Avg Conf: 0.0%
+Squeeze             :    0 periods (  0.0%) | Avg Conf: 0.0%
+Strong Trend        :    0 periods (  0.0%) | Avg Conf: 0.0%
+Volatility Spike    : 2814 periods (100.0%) | Avg Conf: 99.9%
+Weak Trend          :    0 periods (  0.0%) | Avg Conf: 0.0%
+
+--- Model Health Diagnostics ---
+Overall Average Confidence: 99.9%
+[SUCCESS] Model retains strong confidence on unseen data.
+Unique Regimes Over Last 10 Days: 1/6
+[WARNING] High bias detected. Model is rarely switching states on real-time data.
+
+=======================================================

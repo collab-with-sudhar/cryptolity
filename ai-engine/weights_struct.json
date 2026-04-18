@@ -1,0 +1,303 @@
+{
+  "layers": [
+    {
+      "module": "keras.layers",
+      "class_name": "InputLayer",
+      "config": {
+        "batch_shape": [
+          null,
+          64,
+          36
+        ],
+        "dtype": "float32",
+        "sparse": false,
+        "ragged": false,
+        "name": "input_layer"
+      },
+      "registered_name": null
+    },
+    {
+      "module": "keras.layers",
+      "class_name": "LSTM",
+      "config": {
+        "name": "lstm",
+        "trainable": true,
+        "dtype": {
+          "module": "keras",
+          "class_name": "DTypePolicy",
+          "config": {
+            "name": "float32"
+          },
+          "registered_name": null,
+          "shared_object_id": 2659125415280
+        },
+        "return_sequences": false,
+        "return_state": false,
+        "go_backwards": false,
+        "stateful": false,
+        "unroll": false,
+        "zero_output_for_mask": false,
+        "units": 80,
+        "activation": "tanh",
+        "recurrent_activation": "sigmoid",
+        "use_bias": true,
+        "kernel_initializer": {
+          "module": "keras.initializers",
+          "class_name": "GlorotUniform",
+          "config": {
+            "seed": null
+          },
+          "registered_name": null,
+          "shared_object_id": 2659862882224
+        },
+        "recurrent_initializer": {
+          "module": "keras.initializers",
+          "class_name": "Orthogonal",
+          "config": {
+            "seed": null,
+            "gain": 1.0
+          },
+          "registered_name": null,
+          "shared_object_id": 2659862883232
+        },
+        "bias_initializer": {
+          "module": "keras.initializers",
+          "class_name": "Zeros",
+          "config": {},
+          "registered_name": null,
+          "shared_object_id": 2659862881888
+        },
+        "unit_forget_bias": true,
+        "kernel_regularizer": null,
+        "recurrent_regularizer": null,
+        "bias_regularizer": null,
+        "activity_regularizer": null,
+        "kernel_constraint": null,
+        "recurrent_constraint": null,
+        "bias_constraint": null,
+        "dropout": 0.0,
+        "recurrent_dropout": 0.0,
+        "seed": null
+      },
+      "registered_name": null,
+      "build_config": {
+        "input_shape": [
+          null,
+          64,
+          36
+        ]
+      }
+    },
+    {
+      "module": "keras.layers",
+      "class_name": "Dropout",
+      "config": {
+        "name": "dropout",
+        "trainable": true,
+        "dtype": {
+          "module": "keras",
+          "class_name": "DTypePolicy",
+          "config": {
+            "name": "float32"
+          },
+          "registered_name": null,
+          "shared_object_id": 2659125415280
+        },
+        "rate": 0.3,
+        "seed": null,
+        "noise_shape": null
+      },
+      "registered_name": null
+    },
+    {
+      "module": "keras.layers",
+      "class_name": "Dense",
+      "config": {
+        "name": "dense",
+        "trainable": true,
+        "dtype": {
+          "module": "keras",
+          "class_name": "DTypePolicy",
+          "config": {
+            "name": "float32"
+          },
+          "registered_name": null,
+          "shared_object_id": 2659125415280
+        },
+        "units": 96,
+        "activation": "relu",
+        "use_bias": true,
+        "kernel_initializer": {
+          "module": "keras.initializers",
+          "class_name": "GlorotUniform",
+          "config": {
+            "seed": null
+          },
+          "registered_name": null
+        },
+        "bias_initializer": {
+          "module": "keras.initializers",
+          "class_name": "Zeros",
+          "config": {},
+          "registered_name": null
+        },
+        "kernel_regularizer": null,
+        "bias_regularizer": null,
+        "kernel_constraint": null,
+        "bias_constraint": null
+      },
+      "registered_name": null,
+      "build_config": {
+        "input_shape": [
+          null,
+          80
+        ]
+      }
+    },
+    {
+      "module": "keras.layers",
+      "class_name": "Dropout",
+      "config": {
+        "name": "dropout_1",
+        "trainable": true,
+        "dtype": {
+          "module": "keras",
+          "class_name": "DTypePolicy",
+          "config": {
+            "name": "float32"
+          },
+          "registered_name": null,
+          "shared_object_id": 2659125415280
+        },
+        "rate": 0.3,
+        "seed": null,
+        "noise_shape": null
+      },
+      "registered_name": null
+    },
+    {
+      "module": "keras.layers",
+      "class_name": "Dense",
+      "config": {
+        "name": "dense_1",
+        "trainable": true,
+        "dtype": {
+          "module": "keras",
+          "class_name": "DTypePolicy",
+          "config": {
+            "name": "float32"
+          },
+          "registered_name": null,
+          "shared_object_id": 2659125415280
+        },
+        "units": 6,
+        "activation": "softmax",
+        "use_bias": true,
+        "kernel_initializer": {
+          "module": "keras.initializers",
+          "class_name": "GlorotUniform",
+          "config": {
+            "seed": null
+          },
+          "registered_name": null
+        },
+        "bias_initializer": {
+          "module": "keras.initializers",
+          "class_name": "Zeros",
+          "config": {},
+          "registered_name": null
+        },
+        "kernel_regularizer": null,
+        "bias_regularizer": null,
+        "kernel_constraint": null,
+        "bias_constraint": null
+      },
+      "registered_name": null,
+      "build_config": {
+        "input_shape": [
+          null,
+          96
+        ]
+      }
+    }
+  ],
+  "weights": {
+    "layers/dense/vars/0": [
+      80,
+      96
+    ],
+    "layers/dense/vars/1": [
+      96
+    ],
+    "layers/dense_1/vars/0": [
+      96,
+      6
+    ],
+    "layers/dense_1/vars/1": [
+      6
+    ],
+    "layers/lstm/cell/vars/0": [
+      36,
+      320
+    ],
+    "layers/lstm/cell/vars/1": [
+      80,
+      320
+    ],
+    "layers/lstm/cell/vars/2": [
+      320
+    ],
+    "optimizer/vars/0": [],
+    "optimizer/vars/1": [],
+    "optimizer/vars/10": [
+      96
+    ],
+    "optimizer/vars/11": [
+      96
+    ],
+    "optimizer/vars/12": [
+      96,
+      6
+    ],
+    "optimizer/vars/13": [
+      96,
+      6
+    ],
+    "optimizer/vars/14": [
+      6
+    ],
+    "optimizer/vars/15": [
+      6
+    ],
+    "optimizer/vars/2": [
+      36,
+      320
+    ],
+    "optimizer/vars/3": [
+      36,
+      320
+    ],
+    "optimizer/vars/4": [
+      80,
+      320
+    ],
+    "optimizer/vars/5": [
+      80,
+      320
+    ],
+    "optimizer/vars/6": [
+      320
+    ],
+    "optimizer/vars/7": [
+      320
+    ],
+    "optimizer/vars/8": [
+      80,
+      96
+    ],
+    "optimizer/vars/9": [
+      80,
+      96
+    ]
+  }
+}

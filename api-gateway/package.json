@@ -1,0 +1,15 @@
+{
+  "name": "btc-volatility-api-gateway",
+  "version": "1.0.0",
+  "description": "API Gateway – polls the Python AI Engine and serves cached volatility data to the React frontend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.0",
+    "cors": "^2.8.5"
+  }
+}
