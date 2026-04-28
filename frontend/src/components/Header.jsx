@@ -47,7 +47,10 @@ export default function Header() {
         >
           <NavLink to="/" current={location.pathname === "/"}>Home</NavLink>
           {currentUser && (
-            <NavLink to="/dashboard" current={location.pathname === "/dashboard"}>Dashboard</NavLink>
+            <>
+              <NavLink to="/dashboard" current={location.pathname === "/dashboard"}>Dashboard</NavLink>
+              <NavLink to="/paper-trading" current={location.pathname === "/paper-trading"}>Trade</NavLink>
+            </>
           )}
           {currentUser ? (
             <button

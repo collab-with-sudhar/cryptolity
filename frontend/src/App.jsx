@@ -6,6 +6,10 @@ import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { PriceProvider } from './contexts/PriceContext';
+import { PaperTradingProvider } from './contexts/PaperTradingContext';
+
+import PaperTrading from './pages/PaperTrading';
 
 function ProtectedRoute({ children }) {
   const { currentUser } = useAuth();
@@ -23,11 +27,21 @@ export default function App() {
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
-        <Route path="/dashboard" element={
+        
+        {/* Protected Routes that need Price and Paper Trading Contexts */}
+        <Route path="/*" element={
           <ProtectedRoute>
-            <Dashboard />
+            <PriceProvider>
+              <PaperTradingProvider>
+                <Routes>
+                  <Route path="/dashboard" element={<Dashboard />} />
+                  <Route path="/paper-trading" element={<PaperTrading />} />
+                </Routes>
+              </PaperTradingProvider>
+            </PriceProvider>
           </ProtectedRoute>
         } />
+
       </Routes>
     </AuthProvider>
   );

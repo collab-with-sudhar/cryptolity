@@ -155,9 +155,9 @@ export default function Dashboard() {
           </span>
         </div>
 
-        {/* Volatility % & AI Pattern Cards */}
+        {/* Volatility % Card */}
         {marketData && (
-          <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 min-h-0" style={{ animation: 'fadeIn .5s ease-out' }}>
+          <div className="w-full max-w-sm mx-auto min-h-0" style={{ animation: 'fadeIn .5s ease-out' }}>
             <div className="flex flex-col p-8 rounded-2xl min-w-0 transition-all duration-500 hover:-translate-y-1 shadow-lg hover:shadow-green-500/10" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(74,222,128,0.15)' }}>
               <div className="flex items-center gap-2 mb-3">
                 <Activity className="w-4 h-4 text-green-400 flex-shrink-0" />
@@ -167,17 +167,6 @@ export default function Dashboard() {
                 {marketData.current_volatility_pct.toFixed(2)}
                 <span className="text-xl text-slate-500 ml-1.5">%</span>
               </p>
-            </div>
-
-            <div className="flex flex-col p-8 rounded-2xl min-w-0 transition-all duration-500 hover:-translate-y-1 shadow-lg hover:shadow-green-500/10" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(74,222,128,0.15)' }}>
-              <div className="flex items-center gap-2 mb-3">
-                <TrendingUp className="w-4 h-4 text-green-400 flex-shrink-0" />
-                <p className="text-xs font-bold uppercase tracking-widest text-green-400">AI Pattern</p>
-              </div>
-              <span className="inline-flex w-max items-center gap-2 px-5 py-3 rounded-full text-base font-bold shadow-sm" style={{ background: style.badge, color: style.text, border: `1px solid ${style.border}` }}>
-                <Icon className="w-5 h-5 flex-shrink-0" style={{ color: style.text }} />
-                {marketData.predicted_state}
-              </span>
             </div>
           </div>
         )}
